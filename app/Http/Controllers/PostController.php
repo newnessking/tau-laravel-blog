@@ -45,7 +45,7 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
-        $post->load(['user', 'category']);
+        $post->load(['user', 'category', 'comments.user']);
 
         return view('posts.show', compact('post'));
     }
