@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -6,15 +7,22 @@ use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CommentController;
 
-Route::name('api.')->group(function () {
+Route::prefix('v1')->name('api.v1.')->group(function () {
 
-    // Public authentication routes
-    Route::middleware('throttle:10,1')->group(function () {
-        Route::post('register', [AuthController::class, 'register']);
-        Route::post('login', [AuthController::class, 'login']);
+    Route::prefix('auth')->name('auth.')->group(function () {
+
+        Route::middleware('throttle:10,1')->group(function () {
+            Route::post('register', [AuthController::class, 'register'])->name('register');
+            Route::post('login', [AuthController::class, 'login'])->name('login');
+        });
+
+        Route::middleware('auth:api')->group(function () {
+            Route::get('me', [AuthController::class, 'me'])->name('me');
+            Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+            Route::post('refresh', [AuthController::class, 'refresh'])->name('refresh');
+        });
     });
 
-    // Public read-only routes
     Route::apiResource('posts', PostController::class)
         ->only(['index', 'show']);
 
@@ -29,12 +37,7 @@ Route::name('api.')->group(function () {
         CommentController::class, 'show'
     ])->name('comments.show');
 
-    // Protected JWT routes
     Route::middleware('auth:api')->group(function () {
-
-        Route::get('me', [AuthController::class, 'me']);
-        Route::post('logout', [AuthController::class, 'logout']);
-        Route::post('refresh', [AuthController::class, 'refresh']);
 
         Route::apiResource('posts', PostController::class)
             ->only(['store', 'update', 'destroy']);
@@ -53,7 +56,5 @@ Route::name('api.')->group(function () {
         Route::delete('comments/{comment}', [
             CommentController::class, 'destroy'
         ])->name('comments.destroy');
-
     });
-
 });

@@ -1,4 +1,4 @@
-# Multi-User Blog, Categories and Comments Platform
+﻿# Multi-User Blog, Categories and Comments Platform
 
 ## Project Overview
 
@@ -230,7 +230,7 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 
 ### Example Registration Request
 
-POST /api/register
+POST /api/v1/auth/register
 
 ```json
 {
@@ -243,7 +243,7 @@ POST /api/register
 
 ### Example Login Request
 
-POST /api/login
+POST /api/v1/auth/login
 
 ```json
 {
@@ -256,7 +256,7 @@ Copy the access_token returned in the response and use it as the Bearer Token fo
 
 ### Example Category Creation
 
-POST /api/categories
+POST /api/v1/categories
 
 ```json
 {
@@ -266,7 +266,7 @@ POST /api/categories
 
 ### Example Post Creation
 
-POST /api/posts
+POST /api/v1/posts
 
 ```json
 {
@@ -280,7 +280,7 @@ Replace category_id with the ID of an existing category.
 
 ### Example Comment Creation
 
-POST /api/posts/1/comments
+POST /api/v1/posts/1/comments
 
 ```json
 {
@@ -362,3 +362,4 @@ Sensitive environment variables, dependencies and generated files are excluded f
 This project demonstrates the implementation of a multi-user web application using Laravel, relational database design, Eloquent ORM, CRUD operations, RESTful API development, JWT authentication and authorization.
 
 Developed as part of the Advanced Web Application Development holiday assignment at Thomas Adewumi University.
+

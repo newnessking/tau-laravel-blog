@@ -1,8 +1,8 @@
-{
+﻿{
   "info": {
     "_postman_id": "51b1934e-85a2-4adc-84bd-1d02c45f258f",
     "name": "Laravel Blog API",
-    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\nâ€¢ Group related requests  \nâ€¢ Test your API in real-world scenarios  \nâ€¢ Document and share your requests\n\nUpdate the name and overview whenever youâ€™re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "61080718",
     "_collection_link": "https://go.postman.co/collection/61080718-51b1934e-85a2-4adc-84bd-1d02c45f258f?source=collection_link"
@@ -27,7 +27,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts",
+          "raw": "http://127.0.0.1:8000/api/v1/posts",
           "protocol": "http",
           "host": [
             "127",
@@ -118,7 +118,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/login",
+          "raw": "http://127.0.0.1:8000/api/v1/auth/login",
           "protocol": "http",
           "host": [
             "127",
@@ -169,7 +169,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/categories",
+          "raw": "http://127.0.0.1:8000/api/v1/categories",
           "protocol": "http",
           "host": [
             "127",
@@ -187,7 +187,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/categories/3",
+      "name": "http://127.0.0.1:8000/api/v1/categories/3",
       "request": {
         "auth": {
           "type": "bearer",
@@ -211,7 +211,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/categories/3",
+          "raw": "http://127.0.0.1:8000/api/v1/categories/3",
           "protocol": "http",
           "host": [
             "127",
@@ -230,7 +230,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts",
+      "name": "http://127.0.0.1:8000/api/v1/posts",
       "request": {
         "auth": {
           "type": "bearer",
@@ -263,7 +263,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts",
+          "raw": "http://127.0.0.1:8000/api/v1/posts",
           "protocol": "http",
           "host": [
             "127",
@@ -281,7 +281,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts/3",
+      "name": "http://127.0.0.1:8000/api/v1/posts/3",
       "request": {
         "auth": {
           "type": "bearer",
@@ -305,7 +305,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts/3",
+          "raw": "http://127.0.0.1:8000/api/v1/posts/3",
           "protocol": "http",
           "host": [
             "127",
@@ -324,7 +324,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts/3",
+      "name": "http://127.0.0.1:8000/api/v1/posts/3",
       "request": {
         "auth": {
           "type": "bearer",
@@ -357,7 +357,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts/3",
+          "raw": "http://127.0.0.1:8000/api/v1/posts/3",
           "protocol": "http",
           "host": [
             "127",
@@ -376,7 +376,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts/3/comments",
+      "name": "http://127.0.0.1:8000/api/v1/posts/3/comments",
       "request": {
         "auth": {
           "type": "bearer",
@@ -409,7 +409,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts/3/comments",
+          "raw": "http://127.0.0.1:8000/api/v1/posts/3/comments",
           "protocol": "http",
           "host": [
             "127",
@@ -429,7 +429,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts/3/comments",
+      "name": "http://127.0.0.1:8000/api/v1/posts/3/comments",
       "request": {
         "auth": {
           "type": "bearer",
@@ -453,7 +453,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts/3/comments",
+          "raw": "http://127.0.0.1:8000/api/v1/posts/3/comments",
           "protocol": "http",
           "host": [
             "127",
@@ -473,7 +473,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/comments/4",
+      "name": "http://127.0.0.1:8000/api/v1/comments/4",
       "request": {
         "auth": {
           "type": "bearer",
@@ -506,7 +506,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/comments/4",
+          "raw": "http://127.0.0.1:8000/api/v1/comments/4",
           "protocol": "http",
           "host": [
             "127",
@@ -525,7 +525,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts/1",
+      "name": "http://127.0.0.1:8000/api/v1/posts/1",
       "request": {
         "auth": {
           "type": "bearer",
@@ -549,7 +549,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts/1",
+          "raw": "http://127.0.0.1:8000/api/v1/posts/1",
           "protocol": "http",
           "host": [
             "127",
@@ -568,7 +568,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/categories/3",
+      "name": "http://127.0.0.1:8000/api/v1/categories/3",
       "request": {
         "auth": {
           "type": "bearer",
@@ -592,7 +592,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/categories/3",
+          "raw": "http://127.0.0.1:8000/api/v1/categories/3",
           "protocol": "http",
           "host": [
             "127",
@@ -611,7 +611,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/comments/4",
+      "name": "http://127.0.0.1:8000/api/v1/comments/4",
       "request": {
         "auth": {
           "type": "bearer",
@@ -635,7 +635,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/comments/4",
+          "raw": "http://127.0.0.1:8000/api/v1/comments/4",
           "protocol": "http",
           "host": [
             "127",
@@ -654,7 +654,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts/3",
+      "name": "http://127.0.0.1:8000/api/v1/posts/3",
       "request": {
         "auth": {
           "type": "bearer",
@@ -678,7 +678,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts/3",
+          "raw": "http://127.0.0.1:8000/api/v1/posts/3",
           "protocol": "http",
           "host": [
             "127",
@@ -697,7 +697,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/categories/3",
+      "name": "http://127.0.0.1:8000/api/v1/categories/3",
       "request": {
         "auth": {
           "type": "bearer",
@@ -721,7 +721,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/categories/3",
+          "raw": "http://127.0.0.1:8000/api/v1/categories/3",
           "protocol": "http",
           "host": [
             "127",
@@ -740,7 +740,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts",
+      "name": "http://127.0.0.1:8000/api/v1/posts",
       "request": {
         "auth": {
           "type": "bearer",
@@ -773,7 +773,7 @@
           }
         },
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts",
+          "raw": "http://127.0.0.1:8000/api/v1/posts",
           "protocol": "http",
           "host": [
             "127",
@@ -791,7 +791,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/posts/999999",
+      "name": "http://127.0.0.1:8000/api/v1/posts/999999",
       "request": {
         "method": "GET",
         "header": [
@@ -805,7 +805,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/posts/999999",
+          "raw": "http://127.0.0.1:8000/api/v1/posts/999999",
           "protocol": "http",
           "host": [
             "127",
@@ -824,7 +824,7 @@
       "response": []
     },
     {
-      "name": "http://127.0.0.1:8000/api/me",
+      "name": "http://127.0.0.1:8000/api/v1/auth/me",
       "request": {
         "method": "GET",
         "header": [
@@ -838,7 +838,7 @@
           }
         ],
         "url": {
-          "raw": "http://127.0.0.1:8000/api/me",
+          "raw": "http://127.0.0.1:8000/api/v1/auth/me",
           "protocol": "http",
           "host": [
             "127",
