@@ -4,11 +4,15 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\PublicBlogController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Public blog routes
+Route::get('/', [PublicBlogController::class, 'index'])
+    ->name('home');
+
+Route::get('/blog/{post}', [PublicBlogController::class, 'show'])
+    ->name('blog.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -45,7 +49,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/comments/{comment}',
         [CommentController::class, 'destroy'])
         ->name('comments.destroy');
-
 });
 
 require __DIR__.'/auth.php';
