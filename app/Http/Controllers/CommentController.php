@@ -4,15 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use App\Models\Comment;
+use App\Http\Requests\StoreCommentRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CommentController extends Controller
 {
-    public function store(Request $request, Post $post)
+    public function store(StoreCommentRequest $request, Post $post)
     {
-        $validated = $request->validate([
-            'body' => 'required|string|max:2000'
-        ]);
+        abort_unless(Post::published()->whereKey($post->id)->exists(), 404);
+        $validated = $request->validated();
 
         $post->comments()->create([
             'user_id' => $request->user()->id,
@@ -25,9 +26,7 @@ class CommentController extends Controller
 
     public function update(Request $request, Comment $comment)
     {
-        abort_unless(
-            auth()->id() === $comment->user_id, 403
-        );
+        Gate::authorize('update', $comment);
 
         $validated = $request->validate([
             'body' => 'required|string|max:2000'
@@ -41,9 +40,7 @@ class CommentController extends Controller
 
     public function destroy(Comment $comment)
     {
-        abort_unless(
-            auth()->id() === $comment->user_id, 403
-        );
+        Gate::authorize('delete', $comment);
 
         $postId = $comment->post_id;
 

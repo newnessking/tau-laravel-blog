@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use App\Http\Requests\StorePostRequest;
+use App\Http\Requests\UpdatePostRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
 class PostController extends Controller
@@ -42,14 +45,9 @@ class PostController extends Controller
         return PostResource::collection($posts);
     }
 
-    public function store(Request $request)
+    public function store(StorePostRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'body' => 'required|string',
-            'category_id' => 'required|integer|exists:categories,id',
-            'status' => 'sometimes|required|in:draft,published',
-        ]);
+        $validated = $request->validated();
 
         $validated['slug'] = Str::limit(
             Str::slug($validated['title']), 200, ''
@@ -85,24 +83,11 @@ class PostController extends Controller
         );
     }
 
-    public function update(Request $request, Post $post)
+    public function update(UpdatePostRequest $request, Post $post)
     {
-        abort_unless(
-            $request->user()->id === $post->user_id,
-            403,
-            'Unauthorized action.'
-        );
+        Gate::authorize('update', $post);
 
-        $required = $request->isMethod('PATCH')
-            ? 'sometimes|required'
-            : 'required';
-
-        $validated = $request->validate([
-            'title' => $required . '|string|max:255',
-            'body' => $required . '|string',
-            'category_id' => $required . '|integer|exists:categories,id',
-            'status' => 'sometimes|required|in:draft,published',
-        ]);
+        $validated = $request->validated();
 
         if (
             isset($validated['title']) &&
@@ -132,11 +117,7 @@ class PostController extends Controller
 
     public function destroy(Request $request, Post $post)
     {
-        abort_unless(
-            $request->user()->id === $post->user_id,
-            403,
-            'Unauthorized action.'
-        );
+        Gate::authorize('delete', $post);
 
         $post->delete();
 

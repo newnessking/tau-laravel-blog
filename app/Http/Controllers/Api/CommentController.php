@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\CommentResource;
 use App\Models\Comment;
+use App\Http\Requests\StoreCommentRequest;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CommentController extends Controller
 {
@@ -25,16 +27,14 @@ class CommentController extends Controller
         return CommentResource::collection($comments);
     }
 
-    public function store(Request $request, Post $post)
+    public function store(StoreCommentRequest $request, Post $post)
     {
         abort_unless(
             Post::published()->whereKey($post->id)->exists(),
             404
         );
 
-        $validated = $request->validate([
-            'body' => 'required|string|max:2000',
-        ]);
+        $validated = $request->validated();
 
         $comment = $post->comments()->create([
             'user_id' => $request->user()->id,
@@ -62,11 +62,7 @@ class CommentController extends Controller
 
     public function update(Request $request, Comment $comment)
     {
-        abort_unless(
-            $request->user()->id === $comment->user_id,
-            403,
-            'Unauthorized action.'
-        );
+        Gate::authorize('update', $comment);
 
         $validated = $request->validate([
             'body' => 'required|string|max:2000',
@@ -83,11 +79,7 @@ class CommentController extends Controller
 
     public function destroy(Request $request, Comment $comment)
     {
-        abort_unless(
-            $request->user()->id === $comment->user_id,
-            403,
-            'Unauthorized action.'
-        );
+        Gate::authorize('delete', $comment);
 
         $comment->delete();
 
