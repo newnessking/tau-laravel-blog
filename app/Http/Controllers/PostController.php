@@ -12,6 +12,7 @@ class PostController extends Controller
     public function index()
     {
         $posts = Post::with(['user', 'category'])
+            ->where('user_id', auth()->id())
             ->latest()
             ->paginate(10);
 
@@ -30,12 +31,18 @@ class PostController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'body' => 'required|string'
+            'body' => 'required|string',
+            'status' => 'sometimes|required|in:draft,published',
         ]);
+
+        $validated['status'] = $validated['status'] ?? 'draft';
 
         $validated['slug'] = Str::limit(
             Str::slug($validated['title']), 200, ''
         ) . '-' . Str::uuid();
+
+        $validated['published_at'] =
+            $validated['status'] === 'published' ? now() : null;
 
         $request->user()->posts()->create($validated);
 
@@ -45,6 +52,14 @@ class PostController extends Controller
 
     public function show(Post $post)
     {
+        abort_unless(
+            auth()->id() === $post->user_id ||
+            ($post->status === 'published' &&
+             $post->published_at &&
+             $post->published_at->lte(now())),
+            404
+        );
+
         $post->load(['user', 'category', 'comments.user']);
 
         return view('posts.show', compact('post'));
@@ -66,8 +81,17 @@ class PostController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'category_id' => 'required|exists:categories,id',
-            'body' => 'required|string'
+            'body' => 'required|string',
+            'status' => 'sometimes|required|in:draft,published',
         ]);
+
+        $validated['status'] =
+            $validated['status'] ?? $post->status;
+
+        $validated['published_at'] =
+            $validated['status'] === 'published'
+                ? ($post->published_at ?? now())
+                : null;
 
         $post->update($validated);
 

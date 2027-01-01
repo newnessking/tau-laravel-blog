@@ -1,3 +1,4 @@
+
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800">
@@ -58,9 +59,30 @@
                           required>{{ old('body') }}</textarea>
             </div>
 
+            <div class="mb-4">
+                <label for="status">Publication Status</label>
+
+                <select name="status"
+                        id="status"
+                        class="w-full border-gray-300 rounded mt-2"
+                        required>
+
+                    <option value="draft"
+                        @selected(old('status', 'draft') === 'draft')>
+                        Save as Draft
+                    </option>
+
+                    <option value="published"
+                        @selected(old('status') === 'published')>
+                        Publish
+                    </option>
+
+                </select>
+            </div>
+
             <button type="submit"
                     class="bg-blue-600 text-white px-4 py-2 rounded">
-                Publish Post
+                Save Post
             </button>
 
             <a href="{{ route('posts.index') }}" class="ml-4">
