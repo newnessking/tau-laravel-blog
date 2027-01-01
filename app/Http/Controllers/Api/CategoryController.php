@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -12,10 +13,11 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        return response()->json(
-            Category::withCount('posts')->latest()->get(),
-            200
-        );
+        $categories = Category::withCount([
+            'posts' => fn ($query) => $query->published()
+        ])->orderBy('name')->get();
+
+        return CategoryResource::collection($categories);
     }
 
     public function store(Request $request)
@@ -34,17 +36,19 @@ class CategoryController extends Controller
 
         $category = Category::create($validated);
 
-        return response()->json([
-            'message' => 'Category created successfully.',
-            'data' => $category,
-        ], 201);
+        return (new CategoryResource($category))
+            ->additional([
+                'message' => 'Category created successfully.',
+            ])->response()->setStatusCode(201);
     }
 
     public function show(Category $category)
     {
-        return response()->json([
-            'data' => $category->loadCount('posts'),
-        ], 200);
+        $category->loadCount([
+            'posts' => fn ($query) => $query->published()
+        ]);
+
+        return new CategoryResource($category);
     }
 
     public function update(Request $request, Category $category)
@@ -75,10 +79,10 @@ class CategoryController extends Controller
 
         $category->update($validated);
 
-        return response()->json([
-            'message' => 'Category updated successfully.',
-            'data' => $category,
-        ], 200);
+        return (new CategoryResource($category))
+            ->additional([
+                'message' => 'Category updated successfully.',
+            ]);
     }
 
     public function destroy(Category $category)

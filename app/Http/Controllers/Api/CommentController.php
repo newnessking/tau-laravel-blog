@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CommentResource;
 use App\Models\Comment;
 use App\Models\Post;
 use Illuminate\Http\Request;
@@ -11,16 +12,26 @@ class CommentController extends Controller
 {
     public function index(Post $post)
     {
+        abort_unless(
+            Post::published()->whereKey($post->id)->exists(),
+            404
+        );
+
         $comments = $post->comments()
             ->with('user:id,name')
             ->latest()
             ->paginate(10);
 
-        return response()->json($comments, 200);
+        return CommentResource::collection($comments);
     }
 
     public function store(Request $request, Post $post)
     {
+        abort_unless(
+            Post::published()->whereKey($post->id)->exists(),
+            404
+        );
+
         $validated = $request->validate([
             'body' => 'required|string|max:2000',
         ]);
@@ -30,17 +41,23 @@ class CommentController extends Controller
             'body' => $validated['body'],
         ]);
 
-        return response()->json([
+        return (new CommentResource(
+            $comment->load('user:id,name')
+        ))->additional([
             'message' => 'Comment created successfully.',
-            'data' => $comment->load('user:id,name'),
-        ], 201);
+        ])->response()->setStatusCode(201);
     }
 
     public function show(Comment $comment)
     {
-        return response()->json([
-            'data' => $comment->load('user:id,name'),
-        ], 200);
+        abort_unless(
+            $comment->post()->published()->exists(),
+            404
+        );
+
+        return new CommentResource(
+            $comment->load('user:id,name')
+        );
     }
 
     public function update(Request $request, Comment $comment)
@@ -57,10 +74,11 @@ class CommentController extends Controller
 
         $comment->update($validated);
 
-        return response()->json([
+        return (new CommentResource(
+            $comment->load('user:id,name')
+        ))->additional([
             'message' => 'Comment updated successfully.',
-            'data' => $comment->load('user:id,name'),
-        ], 200);
+        ]);
     }
 
     public function destroy(Request $request, Comment $comment)
